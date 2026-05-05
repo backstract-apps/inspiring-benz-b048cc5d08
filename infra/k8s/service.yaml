@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: inspiring-benz-b048cc5d08-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: inspiring-benz-b048cc5d08
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

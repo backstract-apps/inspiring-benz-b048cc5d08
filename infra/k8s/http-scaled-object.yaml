@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: inspiring-benz-b048cc5d08-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-b65e40-coll-972a72faabe64a418a54b4518fd994de/ # e.g. /infallible-naveen-... inspiring-benz-b048cc5d08/
+  scaleTargetRef:
+    name: inspiring-benz-b048cc5d08-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: inspiring-benz-b048cc5d08-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
